@@ -29,9 +29,9 @@ There are two WordPress users: an administrator and a regular author. Their logi
 
 ## Locate and manage credentials
 
-- All credentials are stored in the file `srcs/.env`, which is not versioned in Git.
-- Variables: `MDB_USER`, `MDB_PASSWORD`, `MDB_ROOT_PASSWORD` for the database, and `WP_ADMIN_USER`, `WP_ADMIN_PASSWORD`, `WP_USER`, `WP_USER_PASSWORD` for WordPress.
-- Changing a password in `.env` only applies to a fresh installation. To apply it, run `make fclean` then `make`.
+- Passwords are stored as Docker secrets in the `secrets/` folder, and other settings (logins, domain) in `srcs/.env`. Both are not versioned in Git.
+- Password files: `secrets/db_password.txt`, `secrets/db_root_password.txt`, `secrets/wp_admin_password.txt`, `secrets/wp_user_password.txt`. Logins are in `srcs/.env` (`MDB_USER`, `WP_ADMIN_USER`, `WP_USER`).
+- Changing a password file only applies to a fresh installation. To apply it, run `make fclean` then `make`.
 - Never commit this file or share it.
 
 ## Check that the services are running
@@ -74,9 +74,9 @@ Il y a deux utilisateurs WordPress : un administrateur et un auteur. Leurs ident
 
 ## Trouver et gerer les identifiants
 
-- Tous les identifiants sont dans `srcs/.env`, qui n est pas versionne dans Git.
-- Variables : `MDB_USER`, `MDB_PASSWORD`, `MDB_ROOT_PASSWORD` pour la base, et `WP_ADMIN_USER`, `WP_ADMIN_PASSWORD`, `WP_USER`, `WP_USER_PASSWORD` pour WordPress.
-- Changer un mot de passe dans `.env` ne s applique qu a une nouvelle installation : il faut faire `make fclean` puis `make`.
+- Les mots de passe sont des secrets Docker dans le dossier `secrets/`, et les autres reglages (logins, domaine) dans `srcs/.env`. Ni l un ni l autre ne sont versionnes dans Git.
+- Fichiers de mots de passe : `secrets/db_password.txt`, `secrets/db_root_password.txt`, `secrets/wp_admin_password.txt`, `secrets/wp_user_password.txt`. Les logins sont dans `srcs/.env` (`MDB_USER`, `WP_ADMIN_USER`, `WP_USER`).
+- Changer un fichier de mot de passe ne s applique qu a une nouvelle installation : il faut faire `make fclean` puis `make`.
 - Ne jamais envoyer ce fichier sur Git ni le partager.
 
 ## Verifier que les services fonctionnent

@@ -12,12 +12,12 @@ Configuration:
 2. Create the data folders: `/home/paboute/data/mysql` and `/home/paboute/data/wordpress` (the Makefile also creates them if they are missing).
 3. Create the file `srcs/.env`. It is not versioned in Git and must define:
    - `DOMAIN_NAME`
-   - `MDB_DATABASE`, `MDB_USER`, `MDB_PASSWORD`, `MDB_ROOT_PASSWORD`
-   - `WP_ADMIN_USER`, `WP_ADMIN_PASSWORD`, `WP_ADMIN_EMAIL`
-   - `WP_USER`, `WP_USER_PASSWORD`, `WP_USER_EMAIL`
+   - `MDB_DATABASE`, `MDB_USER`
+   - `WP_ADMIN_USER`, `WP_ADMIN_EMAIL`
+   - `WP_USER`, `WP_USER_EMAIL`
 4. The administrator login must not contain "admin" or "administrator".
 
-Secrets: credentials are currently stored in `srcs/.env`. Both `srcs/.env` and the `secrets/` folder are listed in `.gitignore`, so no credential is ever committed.
+Secrets: passwords are Docker secrets. Create the folder `secrets/` with four files, one password each: `db_password.txt`, `db_root_password.txt`, `wp_admin_password.txt`, `wp_user_password.txt`. They are mounted in `/run/secrets/` and read by the init scripts. `srcs/.env` and `secrets/` are in `.gitignore`, so no credential is ever committed.
 
 ## Build and launch the project
 
@@ -62,12 +62,12 @@ Configuration :
 2. Creer les dossiers de donnees : `/home/paboute/data/mysql` et `/home/paboute/data/wordpress` (le Makefile les recree aussi s ils manquent).
 3. Creer le fichier `srcs/.env`, qui n est pas versionne dans Git. Il doit definir :
    - `DOMAIN_NAME`
-   - `MDB_DATABASE`, `MDB_USER`, `MDB_PASSWORD`, `MDB_ROOT_PASSWORD`
-   - `WP_ADMIN_USER`, `WP_ADMIN_PASSWORD`, `WP_ADMIN_EMAIL`
-   - `WP_USER`, `WP_USER_PASSWORD`, `WP_USER_EMAIL`
+   - `MDB_DATABASE`, `MDB_USER`
+   - `WP_ADMIN_USER`, `WP_ADMIN_EMAIL`
+   - `WP_USER`, `WP_USER_EMAIL`
 4. Le login de l administrateur ne doit pas contenir "admin" ni "administrator".
 
-Secrets : les identifiants sont pour l instant dans `srcs/.env`. Ce fichier et le dossier `secrets/` sont dans le `.gitignore`, donc aucun identifiant n est jamais envoye sur Git.
+Secrets : les mots de passe sont des secrets Docker. Creer le dossier `secrets/` avec quatre fichiers, un mot de passe chacun : `db_password.txt`, `db_root_password.txt`, `wp_admin_password.txt`, `wp_user_password.txt`. Ils sont montes dans `/run/secrets/` et lus par les scripts d initialisation. `srcs/.env` et `secrets/` sont dans le `.gitignore`, donc aucun identifiant n est jamais envoye sur Git.
 
 ## Construire et lancer le projet
 

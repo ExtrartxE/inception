@@ -53,7 +53,7 @@ A virtual machine emulates a whole computer with its own kernel. It is heavy and
 
 ### Secrets vs Environment Variables
 
-Environment variables are simple, but they can be read with docker inspect and may leak into logs or Git. Docker secrets are files mounted in /run/secrets inside the container, which is safer for passwords. In this project, the values are stored in srcs/.env, which is excluded from Git by .gitignore.
+Environment variables are simple, but they can be read with docker inspect and may leak into logs or Git. Docker secrets are files mounted in /run/secrets inside the container, which is safer for passwords. In this project, passwords are Docker secrets (files in the secrets folder, mounted in /run/secrets), and only non-confidential values are in srcs/.env. Both are excluded from Git by .gitignore.
 
 ### Docker Network vs Host Network
 
